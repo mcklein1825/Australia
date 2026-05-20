@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores de Australia</title>
+    <style>
+    
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7f8;
+            color: #3c484e;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #111111;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle at top right, rgba(42, 123, 155, 0.08), transparent), #ffffff;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #111111;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #616e75;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+            line-height: 1.7;
+        }
+
+        .hero a {
+            display: inline-block;
+            background-color: #1e607a;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(30, 96, 122, 0.3);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .hero a:hover {
+            background-color: #2a7b9b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(42, 123, 155, 0.4);
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            padding-top: 80px;
+            margin-bottom: 20px;
+        }
+
+        .seccion-titulo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #111111;
+            margin: 0;
+        }
+
+        .seccion-titulo p {
+            color: #718096;
+            font-size: 16px;
+            margin: 8px 0 0 0;
+        }
+
+        .comidas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 35px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .tarjeta {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .tarjeta-img-wrapper {
+            overflow: hidden;
+            height: 240px;
+            position: relative;
+        }
+
+        .tarjeta img {
+            width: 100%;     
+            height: 100%;    
+            object-fit: cover; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .tarjeta:hover img {
+            transform: scale(1.06);
+        }
+
+        .texto-plato {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .categoria-plato {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #2a7b9b;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .texto-plato h3 {
+            margin: 0 0 12px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #111111;
+        }
+
+        .texto-plato p {
+            margin: 0 0 20px 0;
+            color: #526066;
+            line-height: 1.6;
+            font-size: 14.5px;
+            flex-grow: 1;
+        }
+
+        .etiquetas {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+            background-color: #f7fafc;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px dashed #e2e8f0;
+            text-align: center;
+        }
+
+        .bloque-estadisticas {
+            background: linear-gradient(135deg, #161616 0%, #222222 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .contenedor-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .stat-item {
+            flex: 1 1 22%;
+            min-width: 200px;
+        }
+
+        .stat-item h3 {
+            color: #d4af37; 
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin: 0;
+            color: #a0aec0;
+            line-height: 1.4;
+        }
+
+        .historia-cultura {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 40px 20px 60px 20px;
+            text-align: center;
+        }
+
+        .historia-cultura h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #111111;
+            margin: 0 0 25px 0;
+            line-height: 1.3;
+        }
+
+        .historia-cultura p {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .sabias-que-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 80px 40px;
+        }
+
+        .sabias-que-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .tarjeta-curiosa {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01), 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .tarjeta-curiosa::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: transparent;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .tarjeta-curiosa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+        }
+
+        .tarjeta-curiosa:hover::before {
+            background-color: #2a7b9b;
+        }
+
+        .tarjeta-curiosa .icono {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .tarjeta-curiosa h3 {
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .tarjeta-curiosa p {
+            margin: 0;
+            font-size: 14px;
+            color: #5a6578;
+            line-height: 1.6;
+        }
+
+        .sitio-footer {
+            background-color: #111111;
+            color: #88898a;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+            border-top: 1px solid #222222;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">🦘 Sabores de Australia</div>
+        <div class="nav-links">
+            <a href="#platos">Platos</a>
+            <a href="#estadisticas">Estadísticas</a>
+            <a href="#historia">Historia</a>
+            <a href="#curiosidades">Curiosidades</a>
+        }</div>
+    </nav>
+
+    <div class="hero">
+        <h1>Descubre los sabores que cuentan una historia</h1>
+        <p>Desde postres ligeros hasta bocados callejeros icónicos, la cocina australiana mezcla influencias del mundo con los ingredientes únicos de su tierra.</p>
+    </div>
+
+    <div class="seccion-titulo" id="platos">
+        <h2>Platos Clásicos</h2>
+        <p>Cuatro íconos que cualquier australiano reconoce y cualquier visitante debe probar al menos una vez.</p>
+    </div>
+
+    <div class="comidas">
+        <div class="tarjeta">
+            <div class="tarjeta-img-wrapper">
+                <img src="image.png" alt="Pavlova">
+            </div>
+            <div class="texto-plato">
+                <span class="categoria-plato">Postre</span>
+                <h3>Pavlova</h3>
+                <p>Base de merengue crujiente por fuera y suave por dentro, coronada con crema batida y frutas frescas como bayas y maracuyá. El postre veraniego por excelencia en Australia.</p>
+                <div class="etiquetas">Dulce · Festivo · Ligero</div>
+            </div>
+        </div>
+        
+        <div class="tarjeta">
+            <div class="tarjeta-img-wrapper">
+                <img src="image copy.png" alt="Lamington">
+            </div>
+            <div class="texto-plato">
+                <span class="categoria-plato">Repostería</span>
+                <h3>Lamington</h3>
+                <p>Cuadrados de bizcocho esponjoso envueltos en chocolate y coco rallado. A menudo rellenos de mermelada o crema, son el símbolo por excelencia de la repostería australiana.</p> 
+                <div class="etiquetas">Dulce · Clásico · Merienda</div>
+            </div>
+        </div>
+        
+        <div class="tarjeta">
+            <div class="tarjeta-img-wrapper">
+                <img src="image copy 2.png" alt="Fish and Chips">
+            </div>
+            <div class="texto-plato">
+                <span class="categoria-plato">Comida costera</span>
+                <h3>Fish & Chips</h3>
+                <p>Filetes de Barramundi rebozados y fritos hasta quedar crujientes, con papas fritas generosas. El almuerzo perfecto frente al mar australiano.</p> 
+                <div class="etiquetas">Salado · Playa · Informal</div>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="tarjeta-img-wrapper">
+                <img src="image copy 3.png" alt="Chiko Roll">
+            </div>
+            <div class="texto-plato">
+                <span class="categoria-plato">Callejero</span>
+                <h3>Chiko Roll</h3>
+                <p>Masa crujiente rellena de repollo, cebada, zanahoria y especias. Creado para estadios y playas, es un bocado salado que ha acompañado a los australianos por décadas.</p>
+                <div class="etiquetas">Salado · Rápido · Vegetal</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bloque-estadisticas" id="estadisticas">
+        <div class="contenedor-stats">
+            <div class="stat-item">
+                <h3>250+</h3>
+                <p>Platos regionales</p>
+            </div>
+            <div class="stat-item">
+                <h3>60k</h3>
+                <p>Años de cultura culinaria aborigen</p>
+            </div>
+            <div class="stat-item">
+                <h3>160+</h3>
+                <p>Etnias que aportaron sabores</p>
+            </div>
+            <div class="stat-item">
+                <h3>#1</h3>
+                <p>En consumo de café per cápita</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="historia-cultura" id="historia">
+        <span class="tag-historia">📖 Historia & Cultura</span>
+        <h2>Una cocina nacida entre el desierto rojo y el océano azul</h2>
+        <p>La gastronomía australiana es un fascinante mosaico de influencias. Los pueblos aborígenes desarrollaron técnicas culinarias únicas durante decenas de miles de años, aprovechando ingredientes nativos como el quandong, la macadamia y el canguro.</p>
+        <p>Con la llegada de inmigrantes europeos, asiáticos y de Medio Oriente, la cocina fue absorbiendo nuevas técnicas y sabores, creando una identidad gastronomía completamente propia y en constante evolución.</p>
+    </div>
+
+    <div class="sabias-que-container" id="curiosidades">
+        <div class="seccion-titulo" style="padding-top: 0;">
+            <h2>¿Sabías que...?</h2>
+            <p>Algunos datos curiosos que hacen única a la gastronomía de Australia.</p>
+        </div>
+
+        <div class="sabias-que-grid">
+            <div class="tarjeta-curiosa">
+                <span class="icono">☕</span>
+                <h3>El flat white es australiano</h3>
+                <p>Antes de que Starbucks lo pusiera de moda en el mundo, el flat white ya era una institución en los cafés de Sydney y Melbourne desde los años 80.</p>
+            </div>
+
+            <div class="tarjeta-curiosa">
+                <span class="icono">🦘</span>
+                <h3>El canguro, en la mesa</h3>
+                <p>La carne de canguro es baja en grasa, rica en proteínas y muy sostenible. Es un ingrediente nativo que cada vez aparece más en los restaurantes modernos.</p>
+            </div>
+
+            <div class="tarjeta-curiosa">
+                <span class="icono">🫙</span>
+                <h3>El misterio del Vegemite</h3>
+                <p>Esta pasta oscura y salada hecha de extracto de levadura divide al mundo, pero los australianos la aman desde la infancia. Se consume untada en tostadas con mantequilla.</p>
+            </div>
+
+            <div class="tarjeta-curiosa">
+                <span class="icono">🍰</span>
+                <h3>¿Pavlova es australiana o neozelandesa?</h3>
+                <p>Ambos países se disputan su origen con fervor. Lo que sí está claro es que recibió su nombre en honor a la bailarina rusa Anna Pavlova durante su gira por Oceanía en los años 20.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="sitio-footer">
+        <p>© 2026 Sabores de Australia. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
